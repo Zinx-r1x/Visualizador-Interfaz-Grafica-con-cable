@@ -1,59 +1,75 @@
-# 🍓 PiScreen Studio (Edición 100% Software - $0 Costo)
+# Monitor Raspberry Pi / Orange Pi 5B (Plug & Play en Windows)
 
-Convierte la pantalla de tu laptop en el **monitor externo interactivo** de tu Raspberry Pi sin comprar adaptadores, capturadoras ni ningún componente adicional.
-
-Solo necesitas lo que ya tienes: **tu laptop, tu Raspberry Pi y un cable USB (o cable de red / Wi-Fi)**.
+Convierte la pantalla de tu laptop Windows 10/11 en el **monitor externo interactivo** (pantalla, teclado y mouse) de tu **Raspberry Pi** u **Orange Pi 5B** sin comprar monitor HDMI ni capturadora.
 
 ---
 
-## ⚡ 3 Formas de Conectar Sin Gastar Nada
+## Requisitos Previos (Muy Importante)
+
+- **La tarjeta microSD NO puede estar vacía (virgen).** Primero debes instalarle el sistema operativo usando **Raspberry Pi Imager** (recomendado: **Raspberry Pi OS 64-bit**).
+- **Sistemas probados:**
+  - Todas las pruebas en **Raspberry Pi (3, 4 y 5)** se realizaron en **Raspberry Pi OS 64-bit**.
+  - Las pruebas en **Orange Pi 5B** se realizaron en **Ubuntu** (sobre memoria `eMMC` interna).
+- **PC con Windows 10 o Windows 11**.
+
+---
+
+## Compatibilidad por Placa y Método de Conexión
+
+| Placa | 1 Cable USB-C | Cable Ethernet | Wi-Fi AP (sin cables al PC) | Notas |
+|---|:---:|:---:|:---:|---|
+| **Raspberry Pi 4 / 5** | Sí | Sí | Sí | USB-C de datos lleva energía + pantalla en 1 solo cable |
+| **Raspberry Pi 3** | No | Sí | Sí | Su puerto `MicroUSB` solo lleva electricidad, no datos |
+| **Orange Pi 5B** | No | Sí | Sí | Probado en **Ubuntu** (`eMMC`). Usa cargador `5V 4A` |
 
 ```mermaid
 flowchart TD
-    subgraph OpcionA["Método 1: Un solo cable USB (Recomendado)"]
-        Pi1["Raspberry Pi 4 / 5 / Zero"] -->|Cable USB de datos/carga| Laptop1["Laptop (USB)"]
-        Laptop1 -->|"PiScreen Studio"| Mon1["Alimentación + Pantalla Completa F11 + Touchpad y Teclado"]
-    end
-
-    subgraph OpcionB["Método 2: Monitor RDP Nativo de Windows (60 FPS)"]
-        Pi2["Raspberry Pi (xrdp)"] -->|Misma Wi-Fi o Cable Ethernet| Laptop2["Laptop (Windows)"]
-        Laptop2 -->|"mstsc /v:raspberrypi.local /f"| Mon2["Monitor Nativo 1080p60 a Pantalla Completa"]
-    end
-
-    subgraph OpcionC["Herramienta: ¿Pi nueva sin monitor previo?"]
-        SD["Tarjeta MicroSD"] -->|Insertar en Laptop| Tool["PiScreen Studio: Pestaña 'Preparar SD'"]
-        Tool -->|"1 Clic: Parchear SD"| Auto["Listo para conectar por USB directamente"]
-    end
+    A["1. microSD con Raspberry Pi OS 64-bit (desde Raspberry Pi Imager)"] --> B["2. Insertar microSD en tu PC Windows"]
+    B --> C["3. Ejecutar Instalar_Monitor_Pi_1Archivo.bat"]
+    C --> D["4. Elegir placa (Pi 3 / Pi 4-5 / Orange Pi 5B) y conexion"]
+    D --> E["5. Pasar la microSD a la Pi y conectar (USB-C, Ethernet o Wi-Fi AP)"]
+    E --> F["6. Abrir acceso directo en el Escritorio (Monitor Raspberry Pi)"]
 ```
 
 ---
 
-## 🚀 Guía Rápida: Cómo Usarlo Paso a Paso
+## Guía Rápida Paso a Paso
 
-### Si tu Raspberry Pi es nueva o no tienes monitor para configurarla:
-1. Inserta la tarjeta **MicroSD** en tu laptop.
-2. Abre **PiScreen Studio** haciendo doble clic en `run.bat`.
-3. Ve a la pestaña **`💾 Preparar SD (Sin Monitor Previo)`**.
-4. Haz clic en **`⚡ Activar Modo Monitor por Cable USB en la MicroSD`**.
-5. Coloca la MicroSD en tu Raspberry Pi y conéctala a tu laptop con el cable USB.
+### 1. Descarga el instalador todo-en-uno
+Ve a la sección **Releases** de este repositorio y descarga **`Instalar_Monitor_Pi_1Archivo.bat`**.
+*(También puedes usar los scripts fuente `.ps1` / `.bat` incluidos en el repositorio si quieres revisar o ejecutar el código directamente.)*
 
-### Si tu Raspberry Pi ya tiene sistema operativo instalado:
-En la terminal de la Raspberry Pi (por SSH o directamente si ya tienes acceso), ejecuta:
-```bash
-sudo apt update && sudo apt install -y xrdp
-```
+### 2. Prepara la tarjeta (o la Orange Pi 5B)
+- **Para Raspberry Pi 3 / 4 / 5:**
+  1. Asegúrate de que la **microSD ya tenga Raspberry Pi OS (64 bits)** instalado con **Raspberry Pi Imager**.
+  2. **Deja la microSD insertada dentro de tu computador** (lector SD o adaptador USB).
+  3. Ejecuta **`Instalar_Monitor_Pi_1Archivo.bat`** y elige tu placa, modo de conexión (`USB-C`, `Ethernet` o `Wi-Fi AP`), usuario y contraseña.
+  4. Espera a que el programa configure y expulse la microSD de forma segura.
+  5. Saca la microSD del PC e insértala en tu Raspberry Pi.
+- **Para Orange Pi 5B (Ubuntu / eMMC):**
+  1. No sacas ninguna tarjeta: su memoria `eMMC` está integrada con **Ubuntu**.
+  2. Enchufa la Orange Pi a su cargador `5V 4A` y conéctala por cable **Ethernet** al PC.
+  3. Ejecuta **`Instalar_Monitor_Pi_1Archivo.bat`**, elige **Orange Pi 5B** y sigue las instrucciones para enviar los paquetes por SSH.
 
-### Para ver la pantalla de tu Raspberry Pi en tu laptop:
-1. En tu laptop, abre **PiScreen Studio** (`run.bat` o `python main.py`).
-2. Tienes dos opciones directas:
-   - **Opción A (Visor Nativo PiScreen):** Haz clic en **`Conectar Monitor`** y presiona **`F11`** para pantalla completa.
-   - **Opción B (Monitor RDP Fullscreen Nativo):** Haz clic en el botón azul **`🖥️ Monitor RDP Fullscreen`**. Windows abrirá la pantalla completa nativa de tu laptop a 1080p 60 FPS con sonido y control de periféricos.
+### 3. Conecta y abre el monitor
+- **USB-C (solo Pi 4 / 5):** conecta 1 cable USB-C de **datos** entre el PC y la Pi. Espera ~60–90 segundos en el primer arranque.
+- **Ethernet (todas las placas):** conecta cargador en la placa + cable de red directo al PC.
+- **Wi-Fi AP (todas las placas):** conecta solo el cargador en la placa, únete desde Windows a la red Wi-Fi que crea la placa (mismo nombre que tu usuario Linux) y espera ~60–90 segundos.
+- Haz doble clic en el acceso directo creado en tu Escritorio (**`Monitor Raspberry Pi`** o **`Monitor Orange Pi 5B`**) para abrir la pantalla completa nativa (RDP / `xrdp`).
 
 ---
 
-## ⌨️ Atajos de Teclado
+## Estructura del Repositorio
 
-- **`F11` o Doble Clic:** Entrar / Salir de Pantalla Completa (modo monitor puro).
-- **`Esc`:** Salir de pantalla completa o liberar el foco del ratón.
-- **`Ctrl + S`:** Guardar una captura de pantalla en PNG en la carpeta `captures/`.
-- **`Ctrl + R`:** Grabar video de la pantalla en formato MP4.
+- `Conectar_Monitor_Pi.ps1` / `.bat` — conector automático (detección USB RNDIS, Ethernet, Wi-Fi AP, mDNS y diagnóstico).
+- `preparar_sd.ps1` / `.bat` — aprovisionamiento de la tarjeta microSD en Windows.
+- `instalar_todo.ps1` / `.bat` — instalación modular de entorno y dependencias.
+- `docs/` — guía interactiva animada (si se incluye al publicar).
+- `main.py`, `run.bat`, `core/`, `pi_server/` — versión Python anterior (**legacy**, conservada solo como referencia).
+- **Releases** — contiene `Instalar_Monitor_Pi_1Archivo.bat` (con paquetes offline embebidos) y `rpi-usb-gadget-driver-setup.exe`.
+
+---
+
+## Licencia y Uso
+
+Proyecto pensado para uso educativo y makers. Revisa los scripts `.ps1` y `.bat` antes de ejecutarlos en tu equipo.
