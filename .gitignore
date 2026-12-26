@@ -1,0 +1,21 @@
+# Generado automaticamente por GitHub Auto-Publisher
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+captures/
+logs/
+*.log
+*.tmp
+
+# Binarios e instaladores pesados (subidos a GitHub Releases)
+offline_debs/
+offline_debs_ubuntu/
+*.exe
+*.msi
+*.zip
+*.7z
+*.iso
+Instalar_Monitor_Pi_1Archivo.bat
+rpi-usb-gadget-driver-setup.exe
